@@ -1,0 +1,26 @@
+{
+  "name": "devjobs",
+  "version": "1.0.0",
+  "description": "Plataforma en localhost para listar y filtrar empleos en Desarrollo de Software (Backend, Frontend, Fullstack) y Ciberseguridad mediante Web-Scraping con control anti-bloqueo (RateLimiter + Jitter) en LinkedIn, InfoJobs, Computrabajo, Amazon Jobs, Google Careers y Bancos en Latinoamérica.",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "keywords": [
+    "express",
+    "web-scraping",
+    "cheerio",
+    "jobs",
+    "latam-banks",
+    "cybersecurity",
+    "clean-architecture"
+  ],
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "geist": "^1.9.0"
+  }
+}
