@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEVJOBS // LATAM & GLOBAL SCRAPER — Ingeniería de Sistemas & Ciberseguridad</title>
+  <!-- Google Fonts: JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300..800;1,300..800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Top System Telemetry Bar -->
+  <header class="sys-topbar">
+    <div class="sys-topbar__inner container">
+      <div class="sys-topbar__brand">
+        <span class="status-dot status-dot--live"></span>
+        <span class="pixel-tag">SYS://DEVJOBS.LOCALHOST</span>
+        <span class="sys-topbar__divider">/</span>
+        <span class="mono-muted">EXPRESS.JS + MULTI-SOURCE SCRAPER ENGINE</span>
+      </div>
+      <div class="sys-topbar__meta">
+        <span class="telemetry-pill" id="rateLimiterBadge">
+          ANTI-BLOCK DELAY: <strong>2200ms + JITTER</strong>
+        </span>
+        <button type="button" class="btn-ghost-xs" id="toggleConsoleBtn">
+          [ CONSOLA DE SCRAPING &amp; LOGS ]
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero container">
+    <div class="hero__grid">
+      <div class="hero__title-block">
+        <p class="hero__eyebrow">// ARQUITECTURA POR FEATURES · STRATEGY · FACTORY · BUILDER · SPECIFICATION</p>
+        <h1 class="hero__title">DEVJOBS_LATAM<span class="cursor-blink">_</span></h1>
+        <p class="hero__subtitle">
+          Agregador y motor de <strong>web-scraping con retraso anti-bloqueo</strong> para vacantes en
+          <strong>Desarrollo de Software (Backend, Frontend, Fullstack)</strong> y
+          <strong>Ciberseguridad</strong> en LinkedIn, InfoJobs, Computrabajo, Amazon Jobs, Google Careers y
+          <strong>Bancos líderes en América Latina</strong>.
+        </p>
+      </div>
+
+      <!-- Live Anti-Blocking Scraping Trigger Panel -->
+      <aside class="scrape-control-card">
+        <div class="scrape-control-card__header">
+          <span class="pixel-label">MOTOR WEB-SCRAPING ANTI-BLOQUEO</span>
+          <span class="badge-outline" id="scraperStateBadge">LISTO</span>
+        </div>
+        <p class="scrape-control-card__desc">
+          Configura el tiempo de retraso (Rate Limit + Jitter aleatorio) entre cada petición HTTP para evitar bloqueos por WAF/Cloudflare.
+        </p>
+
+        <div class="delay-control">
+          <div class="delay-control__row">
+            <label for="delaySlider">RETRASO ENTRE PETICIONES:</label>
+            <span class="delay-control__value" id="delayValueDisplay">2200 ms (+ ~850ms jitter)</span>
+          </div>
+          <input
+            type="range"
+            id="delaySlider"
+            min="800"
+            max="6000"
+            step="200"
+            value="2200"
+            class="pixel-slider"
+          />
+          <div class="delay-control__scale">
+            <span>800ms (Rápido)</span>
+            <span>2200ms (Recomendado)</span>
+            <span>6000ms (Sigiloso)</span>
+          </div>
+        </div>
+
+        <div class="scrape-control-card__actions">
+          <button type="button" id="runLiveScrapeBtn" class="btn-primary-pixel">
+            <span class="btn-icon">⚡</span> EJECUTAR WEB-SCRAPING EN VIVO
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Collapsible Anti-Bot Telemetry Console -->
+    <div class="telemetry-drawer hidden" id="telemetryDrawer">
+      <div class="telemetry-drawer__header">
+        <span class="pixel-label">// REGISTRO DE COLA HTTP &amp; THROTTLING ANTI-SCRAPING</span>
+        <span class="mono-muted" id="telemetrySummaryText">Esperando ejecución o consultando caché...</span>
+      </div>
+      <div class="telemetry-drawer__logs" id="telemetryLogsList"></div>
+    </div>
+  </section>
+
+  <!-- Main Content Area -->
+  <main class="container main-layout">
+    <!-- Filter Matrix Panel -->
+    <section class="filters-panel" aria-label="Filtros de empleos">
+      <div class="filters-panel__top">
+        <!-- Search Input -->
+        <div class="filter-search-group">
+          <label for="searchInput" class="filter-label">01 // BÚSQUEDA POR TECNOLOGÍA, CARGO O REQUISITO</label>
+          <div class="input-wrapper">
+            <span class="input-prefix">&gt;_</span>
+            <input
+              type="text"
+              id="searchInput"
+              class="mono-input"
+              placeholder="Ej: Node.js, React, Pentesting, AWS, Clojure, PCI-DSS, Go..."
+              autocomplete="off"
+            />
+            <button type="button" id="clearFiltersBtn" class="btn-reset" title="Restablecer todos los filtros">
+              RESET
+            </button>
+          </div>
+        </div>
+
+        <!-- LATAM Bank Custom Input + Quick Selector -->
+        <div class="filter-bank-group">
+          <label for="bankCustomInput" class="filter-label">
+            02 // VACANTES EN BANCOS DE LATINOAMÉRICA (MÁS BUSCADOS O INGRESADO)
+          </label>
+          <div class="input-wrapper">
+            <span class="input-prefix">BANK://</span>
+            <input
+              type="text"
+              id="bankCustomInput"
+              class="mono-input"
+              placeholder="Ingresa un banco en LATAM (ej. Nubank, Bancolombia, BBVA, Banorte, Interbank...)"
+              autocomplete="off"
+            />
+            <button type="button" id="scrapeBankBtn" class="btn-bank-scrape" title="Buscar/Scrapear este banco">
+              BUSCAR BANCO
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Bank Pills (Top Searched in Latin America) -->
+      <div class="bank-chips-row">
+        <span class="chip-row-title">BANCOS MÁS BUSCADOS EN AMÉRICA LATINA:</span>
+        <div class="chip-list" id="bankChipsContainer">
+          <button type="button" class="filter-chip active" data-bank="">TODOS</button>
+          <button type="button" class="filter-chip" data-bank="nubank">Nubank</button>
+          <button type="button" class="filter-chip" data-bank="bancolombia">Bancolombia</button>
+          <button type="button" class="filter-chip" data-bank="bbva">BBVA LATAM</button>
+          <button type="button" class="filter-chip" data-bank="santander">Santander LATAM</button>
+          <button type="button" class="filter-chip" data-bank="itau">Banco Itaú</button>
+          <button type="button" class="filter-chip" data-bank="bcp">BCP Perú</button>
+          <button type="button" class="filter-chip" data-bank="banco-bogota">Banco de Bogotá</button>
+          <button type="button" class="filter-chip" data-bank="scotiabank">Scotiabank</button>
+          <button type="button" class="filter-chip" data-bank="davivienda">Davivienda</button>
+          <button type="button" class="filter-chip" data-bank="mercadopago">Mercado Pago</button>
+        </div>
+      </div>
+
+      <!-- 4-Column Taxonomy Filter Grid -->
+      <div class="filters-grid">
+        <!-- Area / Rol -->
+        <div class="filter-box">
+          <span class="filter-label">03 // ÁREA / ESPECIALIDAD</span>
+          <div class="segmented-group" id="categoryFilterGroup">
+            <button type="button" class="seg-btn active" data-value="">TODOS</button>
+            <button type="button" class="seg-btn" data-value="backend">BACKEND</button>
+            <button type="button" class="seg-btn" data-value="frontend">FRONTEND</button>
+            <button type="button" class="seg-btn" data-value="fullstack">FULLSTACK</button>
+            <button type="button" class="seg-btn" data-value="ciberseguridad">CIBERSEGURIDAD</button>
+          </div>
+        </div>
+
+        <!-- Tipo de Empleo (Modalidad) -->
+        <div class="filter-box">
+          <span class="filter-label">04 // MODALIDAD DE EMPLEO</span>
+          <div class="segmented-group" id="modalityFilterGroup">
+            <button type="button" class="seg-btn active" data-value="">TODOS</button>
+            <button type="button" class="seg-btn" data-value="presencial">PRESENCIAL</button>
+            <button type="button" class="seg-btn" data-value="hibrido">HÍBRIDO</button>
+            <button type="button" class="seg-btn" data-value="remoto">REMOTO</button>
+          </div>
+        </div>
+
+        <!-- Nivel de Experiencia -->
+        <div class="filter-box">
+          <span class="filter-label">05 // NIVEL DE EXPERIENCIA</span>
+          <div class="segmented-group" id="experienceFilterGroup">
+            <button type="button" class="seg-btn active" data-value="">TODOS</button>
+            <button type="button" class="seg-btn" data-value="practicante">PRACTICANTE</button>
+            <button type="button" class="seg-btn" data-value="junior">JUNIOR</button>
+            <button type="button" class="seg-btn" data-value="senior">SENIOR</button>
+          </div>
+        </div>
+
+        <!-- Portal de Web-Scraping -->
+        <div class="filter-box">
+          <span class="filter-label">06 // PORTAL FUENTE (SCRAPER)</span>
+          <div class="segmented-group" id="sourceFilterGroup">
+            <button type="button" class="seg-btn active" data-value="">TODOS</button>
+            <button type="button" class="seg-btn" data-value="bancos-latam">BANCOS LATAM</button>
+            <button type="button" class="seg-btn" data-value="linkedin">LINKEDIN</button>
+            <button type="button" class="seg-btn" data-value="computrabajo">COMPUTRABAJO</button>
+            <button type="button" class="seg-btn" data-value="infojobs">INFOJOBS</button>
+            <button type="button" class="seg-btn" data-value="amazon">AMAZON JOBS</button>
+            <button type="button" class="seg-btn" data-value="google">GOOGLE JOBS</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metrics & Counter Bar -->
+    <section class="stats-bar" aria-label="Resumen de resultados">
+      <div class="stats-bar__item">
+        <span class="stats-bar__label">VACANTES FILTRADAS</span>
+        <span class="stats-bar__value" id="statTotalJobs">0</span>
+      </div>
+      <div class="stats-bar__item">
+        <span class="stats-bar__label">BANCOS LATAM</span>
+        <span class="stats-bar__value" id="statLatamBanks">0</span>
+      </div>
+      <div class="stats-bar__item">
+        <span class="stats-bar__label">REMOTO / HÍBRIDO / PRESENCIAL</span>
+        <span class="stats-bar__value" id="statModalities">0 / 0 / 0</span>
+      </div>
+      <div class="stats-bar__item">
+        <span class="stats-bar__label">PRACTICANTE / JR / SR</span>
+        <span class="stats-bar__value" id="statExperience">0 / 0 / 0</span>
+      </div>
+    </section>
+
+    <!-- Job Listings Grid -->
+    <section class="jobs-section">
+      <div id="jobsGrid" class="jobs-grid"></div>
+    </section>
+  </main>
+
+  <!-- Detailed Job Specifications Modal -->
+  <div id="jobModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" id="jobModalContent"></div>
+  </div>
+
+  <!-- Minimalist Footer -->
+  <footer class="sys-footer container">
+    <div class="sys-footer__inner">
+      <span>DEVJOBS // INGENIERÍA DE SISTEMAS — EXPRESS.JS + CHEERIO + GEIST PIXEL &amp; JETBRAINS MONO</span>
+      <span>PATRONES: STRATEGY · FACTORY · BUILDER · SPECIFICATION · REPOSITORY · RATE-LIMITER</span>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
